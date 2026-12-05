@@ -3,106 +3,209 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nheo Website</title>
-
+  <title>Nheo — Yana</title>
   <style>
-    body {
-      font-family: Arial, Helvetica, sans-serif;
-      max-width: 600px;
-      margin: auto;
-      padding: 20px;
-      color: #fff;
-      background-color: #007560;
+    @font-face {
+      font-family: 'Alta';
+      src: url('Alta_regular.otf') format('opentype');
+      font-weight: normal;
+      font-style: normal;
+    }
 
-      background-image: url("logo.jpg");
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px;
+      min-height: 100vh;
+      background-color: #000000;
+      background-image: linear-gradient(rgba(0, 0, 0, 0.88), rgba(0, 0, 0, 0.88)), url("logo (2).jpg");
+      background-size: 90px;
+      background-position: top left;
+      background-repeat: repeat;
+      color: #eaeaea;
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    main {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+      width: 100%;
+      max-width: 420px;
+    }
+
+    .logo-frame {
+      width: 400px;
+      max-width: 100%;
+      padding: 2px;
+      border-radius: 16px;
+      background: linear-gradient(90deg, #9adbe8 0%, #a8c7fa 50%, #b7bbfb 100%);
+      margin-bottom: -10px;
+    }
+
+    .logo-mark {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 14px;
+      background-color: #000000;
     }
 
     h1 {
-      font-size: 50px;
-      margin-bottom: 0;
-      color: #220000;
-      text-align: left;
+      font-family: 'Alta', sans-serif;
+      font-weight: normal;
+      font-size: clamp(3.5rem, 12vw, 5.5rem);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin: 0;
+      background: linear-gradient(90deg, #9adbe8 0%, #a8c7fa 50%, #b7bbfb 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
-    h2 {
-      margin-top: 0;
-    }
-
-    button {
-      padding: 6px 12px;
-      border: 1px solid #00b48d;
+    #play-btn {
       background: none;
-      color: #fff;
-      cursor: pointer;
-    }
-
-    .song {
-      display: flex;
-      justify-content: space-between;
-      margin-top: 10px;
-      border-bottom: 1px solid rgba(0, 255, 255, 0.418);
-      padding-bottom: 5px;
-    }
-
-    .muted {
+      border: 1px solid rgba(255, 255, 255, 0.35);
       color: #ffffff;
-      font-size: 25px;
+      padding: 10px 32px;
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      cursor: pointer;
+      opacity: 1;
+      transition:
+        border-color 0.2s ease,
+        background-color 0.2s ease,
+        color 0.2s ease,
+        opacity 0.4s ease,
+        transform 0.4s ease;
     }
 
-    @media (max-width: 600px) {
-      body {
-        padding: 15px;
-      }
+    #play-btn:hover:not(:disabled):not(.hidden) {
+      background-color: #ffffff;
+      color: #000000;
+      border-color: #ffffff;
+    }
 
-      h1 {
-        font-size: 36px;
-      }
+    #play-btn:disabled:not(.hidden) {
+      border-color: rgba(255, 255, 255, 0.15);
+      color: rgba(255, 255, 255, 0.45);
+      cursor: default;
+    }
 
-      .muted {
-        font-size: 18px;
-      }
+    #play-btn.hidden {
+      opacity: 0;
+      transform: translateY(-4px);
+      pointer-events: none;
+    }
 
-      .song span {
-        font-size: 14px;
-      }
+    #warning-msg {
+      margin: 0;
+      min-height: 1.4em;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
+      color: rgba(255, 255, 255, 0.55);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
 
-      button {
-        font-size: 12px;
-        padding: 5px 10px;
-      }
+    #warning-msg.visible {
+      opacity: 1;
+    }
+
+    #blackout {
+      position: fixed;
+      inset: 0;
+      background-color: #000000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.8s ease;
+      z-index: 999;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+    }
+
+    #blackout.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    #thank-you {
+      margin: 0;
+      color: #ffffff;
+      font-size: 0.85rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+
+    #thank-you.visible {
+      opacity: 1;
     }
   </style>
 </head>
-
 <body>
-
-  <h1>NHEO</h1>
-
-  <h2>New Drop</h2>
-  <p class="muted">I ALSO BREAK 2</p>
-  <button onclick="window.open('https://youtu.be/xd9n_YV9Zkc?si=m87rDCxdMBBJuqw4')">Listen</button>
-
-  <div style="margin-top:40px;">
-    <div class="song">
-      <span>I Can</span>
-      <button onclick="window.open('https://youtu.be/rV-nPYyO8nc?si=gBuShDlFlvIgwf52')">Listen</button>
+  <main>
+    <div class="logo-frame">
+      <img src="yana.png" alt="Nheo logo" class="logo-mark">
     </div>
-    <div class="song">
-      <span>I Just Want To Make You Smile</span>
-      <button onclick="window.open('https://youtu.be/ZTDFBxgRUaE?si=XIPgtvKSS-Ks2Rvk')">Listen</button>
-    </div>
-    <div class="song">
-      <span>Veronica</span>
-      <button onclick="window.open('https://youtu.be/n-u46jsNHPQ?si=aFW96y2rEM73wEzi')">Listen</button>
-    </div>
+    <h1>Yana</h1>
+
+    <button id="play-btn" type="button">Play</button>
+
+    <p id="warning-msg">When "Play" button is clicked, you cannot stop it, that's how it works</p>
+  </main>
+
+  <div id="blackout" aria-hidden="true">
+    <p id="thank-you">Thank you for listening</p>
   </div>
 
-  <p class="muted" style="margin-top:40px;">
-    Nheo. With VAND
-  </p>
+  <audio id="bg-music">
+    <source src="Yana.wav" type="audio/wav">
+  </audio>
 
+  <script>
+    const audio = document.getElementById('bg-music');
+    const btn = document.getElementById('play-btn');
+    const warning = document.getElementById('warning-msg');
+    const blackout = document.getElementById('blackout');
+    const thankYou = document.getElementById('thank-you');
+    let started = false;
+
+    btn.addEventListener('click', () => {
+      if (started) return;
+
+      audio.play();
+      started = true;
+      btn.disabled = true;
+      warning.classList.add('visible');
+
+      setTimeout(() => {
+        warning.classList.remove('visible');
+        btn.classList.add('hidden');
+      }, 8000);
+    });
+
+    audio.addEventListener('ended', () => {
+      blackout.classList.add('active');
+      setTimeout(() => {
+        thankYou.classList.add('visible');
+      }, 850);
+    });
+  </script>
 </body>
 </html>
